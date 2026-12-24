@@ -29,9 +29,9 @@ jobs:
       - name: Verify published files
         shell: pwsh
         run: |
-          foreach ($file in 'EasyPort.exe', 'EasyPort.ico', 'EasyPort.png', 'Microsoft.UI.Xaml.dll', 'Microsoft.WindowsAppRuntime.dll') {
+          foreach ($file in 'EasyPort.exe', 'EasyPort.ico', 'EasyPort.png', 'EasyPort.pri', 'Microsoft.UI.Xaml.dll', 'Microsoft.WindowsAppRuntime.dll') {
             $path = Join-Path 'artifacts/publish' $file
-            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) {
-              throw "Missing published file $path"
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) {
+              throw "Missing or empty published file $path"
             }
           }
