@@ -54,14 +54,19 @@ sealed partial class Controller
     void BuildViews()
     {
         L.Use(prefs.Language);
-        const string defaults = "Segoe UI Variable Text, Noto Sans SC";
+        string defaults = Windows11 ? "Segoe UI Variable Text, Noto Sans SC" : "Segoe UI, Microsoft YaHei UI";
         string family = prefs.FontName.Length == 0 ? defaults : prefs.FontName + ", " + defaults;
         Resources["ContentControlThemeFontFamily"] = new FontFamily(family);
         quick.Title = Program.AppName + L.T(" 快捷控制", " Quick controls");
         settings = new MainView(this, main);
         popup = new TrayView(this, quick);
-        ((FrameworkElement)main.Content).Language = L.Tag;
-        ((FrameworkElement)quick.Content).Language = L.Tag;
+        foreach (var window in new[] { main, quick })
+        {
+            var root = (Grid)window.Content;
+            root.Language = L.Tag;
+            if (window.SystemBackdrop is null)
+                root.Background = (Brush)Resources["ApplicationPageBackgroundThemeBrush"];
+        }
     }
 
     void ChangeAppearance(InterfaceLanguage language, string font)

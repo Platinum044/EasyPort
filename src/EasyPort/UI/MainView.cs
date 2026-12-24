@@ -67,20 +67,23 @@ sealed partial class Controller
             var root = new Grid();
             root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             root.RowDefinitions.Add(new RowDefinition());
-            var bar = new TitleBar
-            {
-                Title = window.Title,
-                IconSource = new BitmapIconSource
-                {
-                    UriSource = new Uri(System.IO.Path.Combine(AppContext.BaseDirectory, "EasyPort.png")),
-                    ShowAsMonochrome = false
-                }
-            };
-            root.Children.Add(bar);
             Grid.SetRow(Nav, 1);
             root.Children.Add(Nav);
             window.Content = root;
-            window.SetTitleBar(bar);
+            if (window.ExtendsContentIntoTitleBar)
+            {
+                var bar = new TitleBar
+                {
+                    Title = window.Title,
+                    IconSource = new BitmapIconSource
+                    {
+                        UriSource = new Uri(System.IO.Path.Combine(AppContext.BaseDirectory, "EasyPort.png")),
+                        ShowAsMonochrome = false
+                    }
+                };
+                root.Children.Insert(0, bar);
+                window.SetTitleBar(bar);
+            }
 
             Nav.FooterMenuItems.Add(preferences);
             ConfigureSettingsMenu();

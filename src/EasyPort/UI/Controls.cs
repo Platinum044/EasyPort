@@ -151,7 +151,10 @@ sealed partial class Controller
             var first = f.Code switch
             {
                 0x10 => Line(Icon("\uE706"), Text(L.T("亮度", "Brightness"))),
-                0x12 => Line(Icon("\uE7A1"), Text(L.T("对比度", "Contrast"))),
+                0x12 => Line(Windows11 ? Icon("\uE7A1") : new FontIcon
+                {
+                    Glyph = "\u25D0", FontFamily = new FontFamily("Segoe UI Symbol"), FontSize = 16
+                }, Text(L.T("对比度", "Contrast"))),
                 _ => Line(Text(name))
             };
             first.MinWidth = tray ? 65 : 100;
