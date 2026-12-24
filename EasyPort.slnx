@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="Mock" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="src/EasyPort/EasyPort.csproj" />
+</Solution>

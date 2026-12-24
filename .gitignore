@@ -1,0 +1,27 @@
+# Build, publish and test output
+bin/
+obj/
+artifacts/
+publish/
+TestResults/
+*.binlog
+*.user
+*.suo
+.vs/
+.idea/
+.vscode/
+
+# Device reports, MCP paths, local preferences and packaging files
+/EasyPort-MCP.json
+/settings.json
+/*.csv
+/*.png
+*.log
+*.zip
+*.pfx
+*.p12
+*.pem
+.env
+.env.*
+.DS_Store
+Thumbs.db
