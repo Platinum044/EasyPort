@@ -1,0 +1,44 @@
+name: 显示器兼容性问题
+description: 报告检测、亮度、颜色或输入源切换问题。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请遮盖序列号、设备实例 ID、用户名、本机路径和私人备注。请勿上传个人配置文件或完整 MCP 配置。
+        如果切换后无法恢复画面，请用显示器按键选回原输入源，无需重复试切。
+  - type: input
+    id: versions
+    attributes:
+      label: EasyPort 和 Windows 版本
+      placeholder: EasyPort 2.2.0，Windows 11 25H2
+    validations:
+      required: true
+  - type: input
+    id: display
+    attributes:
+      label: 显示器品牌、型号与连接方式
+      description: 请注明内置屏或外接屏。使用扩展坞、转接器或 KVM 时，请写出连接顺序。
+      placeholder: 笔记本 → USB-C 扩展坞 → HDMI 2 → 显示器型号
+    validations:
+      required: true
+  - type: dropdown
+    id: ddc
+    attributes:
+      label: 显示器菜单中的 DDC/CI
+      options:
+        - 已开启
+        - 已关闭
+        - 未找到或不确定
+        - 内置屏，不适用
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 复现步骤、预期与实际结果
+      description: 请说明从主窗口、托盘、命令行还是 MCP 操作。如果涉及切源，请说明当前端口、目标端口与切回后的表现。
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 相关读数或截图（可选）
+      description: 可附上「全部功能」或「输入端口」页中与问题有关的项目和错误信息。涉及切源时，可以附上 VCP 0x60 的读数和声明值。
