@@ -16,7 +16,9 @@ dotnet publish .\src\EasyPort\EasyPort.csproj -c Release --no-restore -o .\artif
 .\scripts\Test.ps1
 ~~~
 
-测试脚本需要本机可交互桌面。Mock 构建用模拟设备替代显示器通信和 WMI，不会调节真实显示器或切换输入源。GitHub Actions 构建 Release 和 Mock 并检查发布文件，图形界面测试需在本机运行。
+测试脚本需要本机可交互桌面。脚本从发布目录启动 Mock 版本，用模拟设备替代显示器通信和 WMI，不会调节真实显示器或切换输入源。GitHub Actions 构建 Release 和 Mock 并检查发布文件，图形界面测试需在本机运行。
+
+发布前确认安装目录中的 `EasyPort.exe` 和 `EasyPort.pri` 同级。在 Windows 10 上分别测试直接启动和 `--tray` 启动，再次运行时应显示主窗口。仅检查 `bin` 目录无法发现发布时遗漏的 WinUI 主题资源。
 
 ## 生成安装包
 

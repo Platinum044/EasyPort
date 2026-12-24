@@ -4,7 +4,7 @@
 
 EasyPort 是一款适用于 Windows 10 和 11 的多显示器控制工具。你可以从系统托盘单独调节每块屏幕的亮度，也可以用全局快捷键切换 HDMI 和 DisplayPort 输入源。
 
-**[下载 Windows x64 安装包](https://github.com/Platinum044/EasyPort/releases/latest)**　从附件中选择 `EasyPort-版本号-Setup-x64.exe`。Windows 10 请使用 v2.2.1 或更高版本。
+**[下载 Windows x64 安装包](https://github.com/Platinum044/EasyPort/releases/latest)**　从附件中选择 `EasyPort-版本号-Setup-x64.exe`。如果 v2.2.1 启动时提示找不到 `themeresources.xaml`，请直接安装 v2.2.2 或更高版本，原有设置会保留。
 
 ![EasyPort 显示器主页](docs/images/main.png)
 
@@ -37,7 +37,7 @@ dotnet publish .\src\EasyPort\EasyPort.csproj -c Release --no-restore -o .\artif
 .\artifacts\publish\EasyPort.exe
 ~~~
 
-也可以打开 `EasyPort.slnx`。构建结果依赖同目录下的图标、程序集和运行时文件。请保留整个发布目录。
+也可以打开 `EasyPort.slnx`。请保留整个发布目录，尤其是与 `EasyPort.exe` 同目录的 WinUI 资源索引 `EasyPort.pri`。
 
 ## 验证与目录
 
