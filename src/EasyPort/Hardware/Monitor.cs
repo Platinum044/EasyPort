@@ -61,7 +61,12 @@ namespace EasyPort
             if (!ok)
             {
                 int code = Marshal.GetLastWin32Error();
-                throw new Win32Exception(code, L.T($"{operationZh}失败（0x{code:X8}）", $"Could not {operationEn} (0x{code:X8})."));
+                string message = L.T($"{operationZh}失败（0x{code:X8}）", $"Could not {operationEn} (0x{code:X8}).");
+                const int InvalidDdcciMessageCommand = unchecked((int)0xC0262589);
+                if (code == InvalidDdcciMessageCommand)
+                    message += L.T("。DDC/CI 回复无效。请确认显示器已选中本机输入并开启 DDC/CI，然后重新扫描。",
+                        " Invalid DDC/CI response. Check that the monitor is displaying this PC and DDC/CI is enabled, then rescan.");
+                throw new Win32Exception(code, message);
             }
         }
 
