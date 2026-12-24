@@ -4,7 +4,9 @@
 
 EasyPort is a Windows 10 and 11 tray utility for multi-monitor setups. Adjust brightness per display, switch between HDMI and DisplayPort inputs with global hotkeys, and see which color controls your monitor supports.
 
-**[Download the x64 installer](https://github.com/Platinum044/EasyPort/releases/latest)** for Windows 10 version 1809 (build 17763) or later, including Windows 11. For Windows 10, choose EasyPort v2.2.1 or newer. Setup includes .NET 10 and the WinUI runtime. On Windows 10, windows use solid theme backgrounds and system corners.
+**[Download the x64 installer](https://github.com/Platinum044/EasyPort/releases/latest)** for Windows 10 version 1809 (build 17763) or later, including Windows 11. Setup includes .NET 10 and the WinUI runtime. On Windows 10, windows use solid theme backgrounds and system corners.
+
+If v2.2.1 reports a missing `themeresources.xaml` at startup, install v2.2.2 or later over it. Setup preserves your settings.
 
 Built with C# and WinUI 3, EasyPort uses DDC/CI for external monitors and WMI for built-in display brightness.
 
