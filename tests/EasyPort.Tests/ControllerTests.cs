@@ -92,7 +92,17 @@ sealed partial class Controller
             var outside = screens.Single(p => !p.Device.Internal);
             var inside = screens.Single(p => p.Device.Internal);
             string id = outside.Device.Id;
-            Check(screens.Length == 2 && settings.Nav.MenuItems.Count == 2 && main.ExtendsContentIntoTitleBar, "2 monitors in sidebar & native title");
+            Check(screens.Length == 2 && settings.Nav.MenuItems.Count == 2, "2 monitors in sidebar");
+            Check(main.ExtendsContentIntoTitleBar == Microsoft.UI.Windowing.AppWindowTitleBar.IsCustomizationSupported(),
+                "use a custom title bar only when supported");
+            if (!Windows11)
+            {
+                Check(main.SystemBackdrop == null && quick.SystemBackdrop == null &&
+                    ((Grid)main.Content).Background != null && ((Grid)quick.Content).Background != null,
+                    "Windows 10 main and tray windows use theme backgrounds");
+                Check(((Microsoft.UI.Xaml.Media.FontFamily)Resources["ContentControlThemeFontFamily"]).Source
+                    .StartsWith("Segoe UI,"), "Windows 10 font family");
+            }
             Check(outside.Items.Length == 24 && outside.Items.Count(f => f.Current != null) == 17 && inside.Items.Length == 1, "24 external/17 read + internal brightness");
             Check(settings.chosen == id && Active(settings, id, 1) && outside.Ports.Length == 2, "only HDMI1 & HDMI2, active 2");
             Check(popup.Sliders.Count == 2 && !popup.Segments.ContainsKey(inside.Device.Id), "separate tray sliders, internal no source");
