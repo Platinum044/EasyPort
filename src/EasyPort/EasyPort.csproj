@@ -6,7 +6,7 @@
     <WindowsSdkPackageVersion>10.0.26100.87</WindowsSdkPackageVersion>
     <Platforms>x64</Platforms>
     <Configurations>Debug;Release;Mock</Configurations>
-    <Version>2.2.1</Version>
+    <Version>2.2.2</Version>
     <Authors>Platinum044</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -15,6 +15,8 @@
     <SelfContained>false</SelfContained>
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
+    <!-- Include the merged EasyPort.pri in dotnet publish, even for an unpackaged app. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
     <!-- Use app-local WinUI on both Windows 10 and 11, without MSIX registration. -->
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <StartupObject>EasyPort.Program</StartupObject>
