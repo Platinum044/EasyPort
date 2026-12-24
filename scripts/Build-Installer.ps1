@@ -25,8 +25,11 @@ dotnet publish $project -c Release -o $payload --self-contained true @extra `
     -p:RestoreLockedMode=true -p:DisableTransitiveFrameworkReferenceDownloads=true `
     -p:DebugType=None -p:DebugSymbols=false -p:ContinuousIntegrationBuild=true
 if ($LASTEXITCODE) { throw 'Publish failed.' }
-foreach ($name in 'EasyPort.exe','EasyPort.ico','EasyPort.png','coreclr.dll','Microsoft.UI.Xaml.dll','Microsoft.WindowsAppRuntime.dll') {
-    if (-not (Test-Path -LiteralPath (Join-Path $payload $name))) { throw "Missing $name" }
+foreach ($name in 'EasyPort.exe','EasyPort.ico','EasyPort.png','EasyPort.pri','coreclr.dll','Microsoft.UI.Xaml.dll','Microsoft.WindowsAppRuntime.dll') {
+    $file = Join-Path $payload $name
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf) -or (Get-Item -LiteralPath $file).Length -eq 0) {
+        throw "Missing or empty file in installer payload: $name"
+    }
 }
 
 Copy-Item -LiteralPath "$root/LICENSE" -Destination $payload
