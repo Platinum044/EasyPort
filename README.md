@@ -2,7 +2,9 @@
 
 [English](docs/README.en.md) | [使用指南](docs/guide.md) | [贡献指南](CONTRIBUTING.md) | [MIT](LICENSE)
 
-EasyPort 是一款 Windows 11 多显示器控制工具。你可以从系统托盘单独调节每块屏幕的亮度，也可以用全局快捷键切换 HDMI 和 DisplayPort 输入源。电脑和游戏机共用一台显示器时，按一下快捷键就能切到游戏机。
+EasyPort 是一款适用于 Windows 10 和 11 的多显示器控制工具。你可以从系统托盘单独调节每块屏幕的亮度，也可以用全局快捷键切换 HDMI 和 DisplayPort 输入源。
+
+**[下载 Windows x64 安装包](https://github.com/Platinum044/EasyPort/releases/latest)**　从附件中选择 `EasyPort-版本号-Setup-x64.exe`。Windows 10 请使用 v2.2.1 或更高版本。
 
 ![EasyPort 显示器主页](docs/images/main.png)
 
@@ -19,7 +21,7 @@ EasyPort 是一款 Windows 11 多显示器控制工具。你可以从系统托�
 
 ## 运行条件
 
-Windows 11 x64、[.NET 10 x64](https://dotnet.microsoft.com/download/dotnet/10.0) 和与项目依赖匹配的 [Windows App Runtime 2.x x64](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads)。从源码构建需要 .NET 10 SDK。
+支持 Windows 10 1809（内部版本 17763）及以上的 x64 系统，包括 Windows 11。用 `winver` 查看系统版本。安装包自带 .NET 10 和 WinUI 运行库，无需单独安装。Windows 10 使用纯色主题背景和系统窗口边角。
 
 EasyPort 使用 C# 和 WinUI 3 开发，通过 WMI 调节内置屏亮度，通过 DDC/CI 控制外接显示器。可调项目因型号而异。请在显示器菜单中开启 DDC/CI，扩展坞、转接器及视频线也会影响通信。
 
@@ -27,7 +29,7 @@ EasyPort 使用 C# 和 WinUI 3 开发，通过 WMI 调节内置屏亮度，通�
 
 ## 从源码构建
 
-在仓库根目录用 PowerShell 运行。首次还原需要连接 NuGet。
+安装 [.NET 10 SDK x64](https://dotnet.microsoft.com/download/dotnet/10.0)，在仓库根目录用 PowerShell 运行。首次还原需要连接 NuGet。
 
 ~~~powershell
 dotnet restore .\src\EasyPort\EasyPort.csproj --locked-mode

@@ -8,7 +8,7 @@
 
 ## 构建与测试
 
-在 Windows 11 x64 上安装 .NET 10 SDK 和 Windows App Runtime 2.x x64。在仓库根目录打开 PowerShell，执行以下命令。
+在 Windows 10 1809 或更高版本的 x64 系统上安装 .NET 10 SDK。在仓库根目录打开 PowerShell，执行以下命令。
 
 ~~~powershell
 dotnet restore .\src\EasyPort\EasyPort.csproj --locked-mode
@@ -17,6 +17,16 @@ dotnet publish .\src\EasyPort\EasyPort.csproj -c Release --no-restore -o .\artif
 ~~~
 
 测试脚本需要本机可交互桌面。Mock 构建用模拟设备替代显示器通信和 WMI，不会调节真实显示器或切换输入源。GitHub Actions 构建 Release 和 Mock 并检查发布文件，图形界面测试需在本机运行。
+
+## 生成安装包
+
+使用 PowerShell 7.2 或更高版本和 NSIS 3.13。将 `makensis.exe` 所在目录加入 PATH，或用 `-MakeNSIS` 指定编译器路径。
+
+~~~powershell
+.\scripts\Build-Installer.ps1 -Revision (git rev-parse HEAD)
+~~~
+
+安装包和 SHA-256 校验文件位于 `artifacts/setup/` 下的独立目录。加上 `-TestExtract` 可生成仅在该目录中测试安装和卸载的版本，不创建快捷方式和注册表项。请勿将测试版作为发布附件。
 
 ## 提交前检查
 
