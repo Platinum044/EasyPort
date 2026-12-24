@@ -5,7 +5,7 @@
 | 组件 | 用途 | 来源 |
 | --- | --- | --- |
 | Microsoft.WindowsAppSDK.WinUI | WinUI 控件和窗口 | [NuGet](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.WinUI/2.6.5) |
-| Microsoft.WindowsAppSDK.Runtime | Windows App Runtime 引导 | [NuGet](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Runtime/2.6.5) |
+| Microsoft.WindowsAppSDK.Runtime | 应用目录内的 Windows App Runtime | [NuGet](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Runtime/2.6.5) |
 | System.Management | 内置屏幕 WMI | [NuGet](https://www.nuget.org/packages/System.Management/10.0.14) |
 
 - 源码仓库不包含 SDK、运行库、第三方 DLL 或字体文件。应用使用 Windows 已安装字体。
