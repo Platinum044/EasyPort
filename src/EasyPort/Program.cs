@@ -2,13 +2,13 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
+using Microsoft.UI.Composition.SystemBackdrops;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Markup;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.Windows.ApplicationModel.DynamicDependency;
 using Windows.Graphics;
 using WinRT.Interop;
 
@@ -46,18 +46,13 @@ internal static class Program
                     reopen.Set();
                 return 0;
             }
-            Bootstrap.Initialize(0x00020000);
-            try
+            WinRT.ComWrappersSupport.InitializeComWrappers();
+            Application.Start(_ =>
             {
-                WinRT.ComWrappersSupport.InitializeComWrappers();
-                Application.Start(_ =>
-                {
-                    SynchronizationContext.SetSynchronizationContext(
-                        new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
-                    new Controller(reopen);
-                });
-            }
-            finally { Bootstrap.Shutdown(); }
+                SynchronizationContext.SetSynchronizationContext(
+                    new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
+                new Controller(reopen);
+            });
             return Environment.ExitCode;
         }
         catch (Exception e)
@@ -73,6 +68,7 @@ internal static class Program
 
 sealed partial class Controller : Application, IXamlMetadataProvider
 {
+    static readonly bool Windows11 = OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000);
     readonly IXamlMetadataProvider provider = new Microsoft.UI.Xaml.XamlTypeInfo.XamlControlsXamlMetaDataProvider();
     public IXamlType GetXamlType(Type t) => provider.GetXamlType(t);
     public IXamlType GetXamlType(string name) => provider.GetXamlType(name);
@@ -113,26 +109,38 @@ sealed partial class Controller : Application, IXamlMetadataProvider
         {
             main = new Window { Title = Program.AppName };
             Resources.MergedDictionaries.Add(new XamlControlsResources());
-            main.SystemBackdrop = new MicaBackdrop();
-            main.ExtendsContentIntoTitleBar = true;
-            var caption = main.AppWindow.TitleBar;
-            caption.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
-            caption.ButtonBackgroundColor = caption.ButtonInactiveBackgroundColor = Microsoft.UI.Colors.Transparent;
+            if (Windows11 && MicaController.IsSupported())
+                main.SystemBackdrop = new MicaBackdrop();
+            if (AppWindowTitleBar.IsCustomizationSupported())
+            {
+                main.ExtendsContentIntoTitleBar = true;
+                if (Windows11)
+                {
+                    var caption = main.AppWindow.TitleBar;
+                    caption.PreferredTheme = TitleBarTheme.UseDefaultAppMode;
+                    caption.ButtonBackgroundColor = caption.ButtonInactiveBackgroundColor = Microsoft.UI.Colors.Transparent;
+                }
+            }
             var normal = (OverlappedPresenter)main.AppWindow.Presenter;
             normal.PreferredMinimumWidth = (int)(675 * GetDpiForWindow(WindowNative.GetWindowHandle(main)) / 96.0);
             normal.PreferredMinimumHeight = 470;
             main.AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "EasyPort.ico"));
-            quick = new Window { SystemBackdrop = new DesktopAcrylicBackdrop() };
+            quick = new Window();
+            if (Windows11 && DesktopAcrylicController.IsSupported())
+                quick.SystemBackdrop = new DesktopAcrylicBackdrop();
             var presenter = OverlappedPresenter.CreateForContextMenu();
             presenter.SetBorderAndTitleBar(false, false);
             presenter.IsAlwaysOnTop = true;
             presenter.IsResizable = false;
             quick.AppWindow.SetPresenter(presenter);
             quick.AppWindow.IsShownInSwitchers = false;
-            const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
-            int round = 2; // DWMWCP_ROUND
-            Marshal.ThrowExceptionForHR(DwmSetWindowAttribute(WindowNative.GetWindowHandle(quick),
-                DWMWA_WINDOW_CORNER_PREFERENCE, ref round, sizeof(int)));
+            if (Windows11)
+            {
+                const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
+                int round = 2; // DWMWCP_ROUND
+                Marshal.ThrowExceptionForHR(DwmSetWindowAttribute(WindowNative.GetWindowHandle(quick),
+                    DWMWA_WINDOW_CORNER_PREFERENCE, ref round, sizeof(int)));
+            }
 #if TEST
             prefs.Language=InterfaceLanguage.Chinese;
 #endif
